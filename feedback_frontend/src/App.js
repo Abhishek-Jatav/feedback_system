@@ -1,6 +1,8 @@
-
-import './App.css';
+import "./App.css";
 import { useState, useEffect } from "react";
+
+// ✅ Base URL with fallback
+const BASE_URL = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   const [feedbacks, setFeedbacks] = useState([]);
@@ -18,12 +20,12 @@ function App() {
 
   // Fetch feedbacks
   const fetchFeedbacks = () => {
-    fetch("http://127.0.0.1:8000/feedback")
+    fetch(`${BASE_URL}/feedback`)
       .then((res) => res.json())
       .then((data) => setFeedbacks(data))
       .catch((err) => console.error(err));
 
-    fetch("http://127.0.0.1:8000/feedback/average")
+    fetch(`${BASE_URL}/feedback/average`)
       .then((res) => res.json())
       .then((data) => setAverage(data))
       .catch((err) => console.error(err));
@@ -44,7 +46,7 @@ function App() {
     setMessage("");
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/feedback", {
+      const res = await fetch(`${BASE_URL}/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -56,7 +58,7 @@ function App() {
       if (res.status === 201) {
         setMessage("Feedback submitted successfully!");
         setFormData({ name: "", email: "", rating: 1, comment: "" });
-        fetchFeedbacks(); // Refresh feedback list + average
+        fetchFeedbacks();
       } else {
         const data = await res.json();
         setMessage("Error: " + JSON.stringify(data));
@@ -81,6 +83,7 @@ function App() {
           required
         />
         <br />
+
         <input
           type="email"
           name="email"
@@ -90,10 +93,10 @@ function App() {
           required
         />
         <br />
+
         <input
           type="number"
           name="rating"
-          placeholder="Rating 1-5"
           min="1"
           max="5"
           value={formData.rating}
@@ -101,6 +104,7 @@ function App() {
           required
         />
         <br />
+
         <textarea
           name="comment"
           placeholder="Comment"
@@ -108,6 +112,7 @@ function App() {
           onChange={handleChange}
         />
         <br />
+
         <button type="submit">Submit Feedback</button>
       </form>
 
