@@ -1,3 +1,6 @@
+## Screenshots
+
+![Homepage](screenshots/home.png)
 
 ---
 
