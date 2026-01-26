@@ -1,6 +1,6 @@
 ## Screenshots
 
-![Homepage](screenshots/home.png)
+![Homepage](screenshots/screen.png)
 
 ---
 
